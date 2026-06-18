@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, red, blue, green, pink);
+        }
+
+        .clock-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        #myclockdisplay {
+            color: rgb(228, 180, 228);
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px grey,
+                0 0 20px grey,
+                0 0 40px grey;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock-container">
+        <h1>Date</h1>
+        <div id="myclockdisplay"></div>
+    </div>
+    <script>
+        function showtime() {
+            var date = new Date();
+            var d = date.getDate();   
+            var m = date.getMonth() + 1;  
+            var y = date.getFullYear();
+
+            d = (d < 10) ? "0" + d : d;  
+            m = (m < 10) ? "0" + m : m; 
+
+            var result = d + " / " + m + " / " + y;  
+            document.getElementById("myclockdisplay").innerText = result;
+            setTimeout(showtime, 1000);  
+        }
+        showtime();
+    </script>
+</body>
+
+</html>
